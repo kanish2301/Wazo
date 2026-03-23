@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wazo</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#fff;
+}
+
+/* Sidebar */
+.sidebar{
+    width:250px;
+    background:#020617;
+    transition:0.3s;
+    padding:20px;
+}
+
+.sidebar.collapsed{
+    width:70px;
+}
+
+.sidebar h3{
+    margin-bottom:30px;
+}
+
+.nav-item{
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav-item:hover{
+    background:#0ea5e9;
+}
+
+.nav-item.active{
+    background:#0284c7;
+}
+
+.nav-item i{
+    margin-right:10px;
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:40px;
+    overflow:auto;
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.menu-btn{
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* Content cards */
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* Hidden sections */
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .sidebar{
+        position:absolute;
+        left:-250px;
+        height:100%;
+        z-index:1000;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <h3><i class="fa-solid fa-bars"></i> Wazo</h3>
+
+    <div class="nav-item active" onclick="showSection('home', this)">
+        <i class="fa-solid fa-house"></i> Home
+    </div>
+
+    <div class="nav-item" onclick="showSection('chat', this)">
+        <i class="fa-brands fa-rocketchat"></i> Chat
+    </div>
+
+    <div class="nav-item" onclick="showSection('groups', this)">
+        <i class="fa-solid fa-people-group"></i> Groups
+    </div>
+
+    <div class="nav-item" onclick="showSection('channels', this)">
+        <i class="fa-solid fa-globe"></i> Channels
+    </div>
+
+    <div class="nav-item" onclick="showSection('updates', this)">
+        <i class="fa-solid fa-bullhorn"></i> Updates
+    </div>
+
+    <div class="nav-item" onclick="showSection('help', this)">
+        <i class="fa-regular fa-circle-question"></i> Help
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="header">
+        <i class="fa-solid fa-bars menu-btn" onclick="toggleSidebar()"></i>
+        <h2>Wazo Dashboard</h2>
+    </div>
+
+    <!-- Sections -->
+    <div id="home" class="section active">
+        <div class="card">
+            <h2>Welcome to Wazo</h2>
+            <p>Connect with people who share your interests and passions.</p>
+        </div>
+    </div>
+
+    <div id="chat" class="section">
+        <div class="card">
+            <h2>Chat</h2>
+            <p>Start conversations and connect instantly.</p>
+        </div>
+    </div>
+
+    <div id="groups" class="section">
+        <div class="card">
+            <h2>Groups</h2>
+            <p>Join communities and collaborate.</p>
+        </div>
+    </div>
+
+    <div id="channels" class="section">
+        <div class="card">
+            <h2>Channels</h2>
+            <p>Explore trending topics and discussions.</p>
+        </div>
+    </div>
+
+    <div id="updates" class="section">
+        <div class="card">
+            <h2>Updates</h2>
+            <p>Stay informed with the latest news.</p>
+        </div>
+    </div>
+
+    <div id="help" class="section">
+        <div class="card">
+            <h2>Help</h2>
+            <p>Need assistance? We’ve got you covered.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function showSection(id, element){
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
